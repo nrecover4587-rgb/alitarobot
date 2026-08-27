@@ -621,7 +621,7 @@ greetings_help_msg:
 help_about: "@%s  is one of the fastest and most feature-filled group managers.
 
 
-  Alita ✨ is developed and actively maintained by @DivideProjects!
+  zenix is developed and actively maintained by @mistubots!
 
 
   Alita has been online since 2020 and has served thousands of groups with hundreds
@@ -642,7 +642,7 @@ help_about: "@%s  is one of the fastest and most feature-filled group managers.
 help_configuration_step-1: "Welcome to the Alita Configuration
 
 
-  The first thing to do is to add Alita ✨ to your group! For doing that, press the
+  The first thing to do is to add zenix to your group! For doing that, press the
   under button and select your group, then press Done to continue the tutorial."
 help_configuration_step-2: "Ok, well done!
 
@@ -675,7 +675,7 @@ help_configuration_step-3: "Excellent!
 
 
   If you're facing any difficulties in setting up me in your group, so don't hesitate
-  to come in @DivideSupport.
+  to come in @sexypym.
 
   We would love to help you."
 help_donatetext: "So you want to donate? Amazing!
@@ -688,7 +688,7 @@ help_donatetext: "So you want to donate? Amazing!
 
   All the funds would be put into my services such as database, storage, and hosting!
 
-  You can donate by contacting my owner here: @DivideProjectsBot"
+  You can donate by contacting my owner here: @sexypym"
 lang_sample: US English
 language_flag: 🇺🇸
 language_name: English
@@ -713,7 +713,7 @@ languages_help_msg: "Not able to change language of the bot?
   group.
 
 
-  You can help us bring bot to more languages by helping on [Crowdin](https://crowdin.com/project/alita_robot)"
+  You can help us bring bot to more languages by helping on [Crowdin](https://crowdin.com/project)"
 locks_help_msg: "*Admin only*:
 
   × /lock `<permission>`: Lock Chat permission..
@@ -909,7 +909,7 @@ rules_help_msg:
   × /resetrulesbutton: Reset the text of the rules button to default.
 
   × /resetrulesbtn: Same as above."
-bot_updates_creators_plug: "\nFollow @DivideProjects for more useful bots from my creators."
+bot_updates_creators_plug: "\nFollow @mistubots for more useful bots from my creators."
 utils_string_handling_extract_time_invalid_time_amount: Invalid time amount specified.
 utils_string_handling_extract_time_invalid_time_type:
   "Invalid time type specified.
@@ -1660,10 +1660,10 @@ formatting_press_button: "Press the button below to get Markdown Help!"
 formatting_large_options: "Alita supports a large number of formatting options to make your messages more expressive. Take a look!"
 
 # Help module additional strings
-help_bot_intro: "Hey there! My name is Alita ✨.\nI'm here to help you manage your groups!\nHit /help to find out more about how to use me to my full potential.\n"
+help_bot_intro: "Hey there! My name is zenix.\nI'm here to help you manage your groups!\nHit /help to find out more about how to use me to my full potential.\n"
 help_pm_intro: |
   Hey %s!
-  My name is Alita ✨.
+  My name is zenix ✨.
 
   I am a group management bot, here to help you get around and keep the order in your groups!
   I have lots of handy features, such as flood control, a warning system, a note keeping system, and even predetermined replies on certain keywords.
@@ -1673,7 +1673,7 @@ help_pm_intro: |
   - /help: Sends this message; I'll tell you more about myself!
   - /donate: Gives you info on how to support me and my creator.
 
-  If you have any bugs or questions on how to use me, have a look at my website, or head to @DivideSupport.
+  If you have any bugs or questions on how to use me, have a look at my website, or head to @mistubots.
   All commands can be used with / or !.
 
 # Captcha module additional strings
