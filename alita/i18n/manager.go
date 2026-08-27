@@ -1,0 +1,93 @@
+package i18n
+
+import (
+	"embed"
+	"fmt"
+	"sync"
+)
+
+var (
+	managerInstance *LocaleManager
+	managerOnce     sync.Once
+)
+
+func GetManager() *LocaleManager {
+	managerOnce.Do(func() {
+		managerInstance = &LocaleManager{
+			localeMaps:  make(map[string]map[string]any),
+			defaultLang: "en",
+		}
+	})
+	return managerInstance
+}
+
+// Initialize initializes the LocaleManager with the provided configuration.
+func (lm *LocaleManager) Initialize(fs *embed.FS, localePath string, config ManagerConfig) error {
+	lm.mu.Lock()
+	defer lm.mu.Unlock()
+
+	// Prevent re-initialization
+	if lm.localeFS != nil {
+		return fmt.Errorf("locale manager already initialized")
+	}
+
+	lm.localeFS = fs
+	lm.localePath = localePath
+	lm.defaultLang = config.Loader.DefaultLanguage
+
+	// Load all locale files
+	if err := lm.loadLocaleFiles(); err != nil {
+		if config.Loader.StrictMode {
+			return NewI18nError("initialize", "", "", "failed to load locale files", err)
+		}
+		// In non-strict mode, log error but continue
+		fmt.Printf("Warning: failed to load some locale files: %v\n", err)
+	}
+
+	// Validate default language exists
+	if _, exists := lm.localeMaps[lm.defaultLang]; !exists {
+		return NewI18nError("initialize", lm.defaultLang, "", "default language not found", ErrLocaleNotFound)
+	}
+
+	return nil
+}
+
+// GetTranslator returns a translator for the specified language.
+func (lm *LocaleManager) GetTranslator(langCode string) (*Translator, error) {
+	lm.mu.RLock()
+	defer lm.mu.RUnlock()
+
+	if lm.localeFS == nil {
+		return nil, NewI18nError("get_translator", langCode, "", "manager not initialized", ErrManagerNotInit)
+	}
+
+	// Check if language exists, fallback to default if not
+	targetLang := langCode
+	data, exists := lm.localeMaps[langCode]
+	if !exists {
+		// Fallback to default language
+		targetLang = lm.defaultLang
+		data = lm.localeMaps[lm.defaultLang]
+		if data == nil {
+			return nil, NewI18nError("get_translator", langCode, "", "default language data not found", ErrLocaleNotFound)
+		}
+	}
+
+	return &Translator{
+		langCode: targetLang,
+		manager:  lm,
+		data:     data,
+	}, nil
+}
+
+// GetAvailableLanguages returns a slice of all available language codes.
+func (lm *LocaleManager) GetAvailableLanguages() []string {
+	lm.mu.RLock()
+	defer lm.mu.RUnlock()
+
+	languages := make([]string, 0, len(lm.localeMaps))
+	for langCode := range lm.localeMaps {
+		languages = append(languages, langCode)
+	}
+	return languages
+}
