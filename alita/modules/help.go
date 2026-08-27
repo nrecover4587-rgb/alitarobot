@@ -97,11 +97,11 @@ func getAboutKb(tr *i18n.Translator) gotgbot.InlineKeyboardMarkup {
 			{
 				{
 					Text: newsChannelText,
-					Url:  "https://t.me/AlitaRobotUpdates",
+					Url:  "https://t.me/mistubots",
 				},
 				{
 					Text: supportGroupText,
-					Url:  "https://t.me/DivideSupport",
+					Url:  "https://t.me/mistubots",
 				},
 			},
 			{
@@ -145,7 +145,7 @@ func getStartMarkup(tr *i18n.Translator, botUsername string) gotgbot.InlineKeybo
 				},
 				{
 					Text: supportGroupText,
-					Url:  "https://t.me/DivideSupport",
+					Url:  "https://t.me/mistubots",
 				},
 			},
 			{
