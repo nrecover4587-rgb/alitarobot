@@ -97,11 +97,11 @@ func getAboutKb(tr *i18n.Translator) gotgbot.InlineKeyboardMarkup {
 			{
 				{
 					Text: newsChannelText,
-					Url:  "https://t.me/mistubots",
+					Url:  "https://t.me/AlitaRobotUpdates",
 				},
 				{
 					Text: supportGroupText,
-					Url:  "https://t.me/mistubots",
+					Url:  "https://t.me/DivideSupport",
 				},
 			},
 			{
@@ -121,11 +121,9 @@ func getAboutKb(tr *i18n.Translator) gotgbot.InlineKeyboardMarkup {
 }
 
 func getStartMarkup(tr *i18n.Translator, botUsername string) gotgbot.InlineKeyboardMarkup {
-	aboutText, _ := tr.GetString("help_button_about")
 	addToChatText, _ := tr.GetString("help_button_add_to_chat")
 	supportGroupText, _ := tr.GetString("help_button_support_group")
 	commandsHelpText, _ := tr.GetString("help_button_commands_help")
-	languageText, _ := tr.GetString("help_button_language")
 
 	// Build the add to chat URL dynamically using the bot's username
 	addToChatUrl := fmt.Sprintf("https://t.me/%s?startgroup=botstart", botUsername)
@@ -134,30 +132,18 @@ func getStartMarkup(tr *i18n.Translator, botUsername string) gotgbot.InlineKeybo
 		InlineKeyboard: [][]gotgbot.InlineKeyboardButton{
 			{
 				{
-					Text:         aboutText,
-					CallbackData: encodeCallbackData("about", map[string]string{"a": "main"}),
-				},
-			},
-			{
-				{
 					Text: addToChatText,
 					Url:  addToChatUrl,
 				},
 				{
 					Text: supportGroupText,
-					Url:  "https://t.me/mistubots",
+					Url:  "https://t.me/DivideSupport",
 				},
 			},
 			{
 				{
 					Text:         commandsHelpText,
 					CallbackData: encodeCallbackData("helpq", map[string]string{"m": "Help"}),
-				},
-			},
-			{
-				{
-					Text:         languageText,
-					CallbackData: encodeCallbackData("helpq", map[string]string{"m": "Languages"}),
 				},
 			},
 		},
