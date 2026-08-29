@@ -30,7 +30,7 @@ func (moduleStruct) genFullLanguageKb() [][]gotgbot.InlineKeyboardButton {
 		[]gotgbot.InlineKeyboardButton{
 			{
 				Text: helpTranslateText,
-				Url:  "https://crowdin.com/project/alita_robot",
+				Url:  "https://crowdin.com/project/",
 			},
 		},
 	)
